@@ -367,3 +367,11 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
   .tile{padding:26px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* WhatsApp brand icon */
+.wa-ic{width:1.25em;height:1.25em;flex:none;fill:currentColor}
+.btn-white .wa-ic,.btn-ghost .wa-ic{color:#25D366}
+.btn-wa .wa-ic,.wa-float .wa-ic{color:#fff}
+.wa-float .wa-ic{width:30px;height:30px}
+.info-card .wa-ic{width:52px;height:52px;padding:13px;border-radius:16px;background:#e7f9ee;color:#25D366}
+footer .ct .wa-ic{color:#25D366;margin-top:3px}

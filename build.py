@@ -14,6 +14,9 @@ def wa(msg="Hi Fateh Cab, I would like to book a cab."):
     return f"https://wa.me/{PHONE}?text=" + urllib.parse.quote(msg)
 
 
+WA_SVG = '<svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
+
+
 def I(n, cls=""):
     return f'<i data-lucide="{n}" class="{cls}" aria-hidden="true"></i>'
 
@@ -67,7 +70,7 @@ def shell(file, title, desc, body, active):
   {logo()}
   <nav class="menu" id="menu" aria-label="Main">{links}</nav>
   <div class="nav-cta">
-    <a class="btn btn-primary btn-sm" href="{wa()}" target="_blank" rel="noopener">{I("message-circle")} Book on WhatsApp</a>
+    <a class="btn btn-primary btn-sm" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} Book on WhatsApp</a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">{I("menu")}</button>
   </div>
 </div></header>
@@ -90,14 +93,14 @@ def shell(file, title, desc, body, active):
       <li><a href="index.html#faq">FAQs</a></li></ul></div>
     <div class="ct"><h5>Contact</h5><ul>
       <li>{I("phone")}<a href="tel:+{PHONE}">{DISPLAY}</a></li>
-      <li>{I("message-circle")}<a href="{wa()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+      <li>{WA_SVG}<a href="{wa()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
       <li>{I("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
       <li>{I("map-pin")}<span>Mumbai, Maharashtra, India</span></li></ul></div>
   </div>
   <div class="copy"><span>&copy; <span id="yr">2026</span> Fateh Cab. All rights reserved.</span><span>Fares and availability are confirmed at the time of booking.</span></div>
 </div>
 </footer>
-<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{I("message-circle")}<span>Chat on WhatsApp</span></a>
+<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_SVG}<span>Chat on WhatsApp</span></a>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
@@ -115,14 +118,14 @@ def phero(title, desc, crumb, extra=""):
     return f"""<section class="phero"><div class="container">
 <div class="crumb"><a href="index.html">Home</a>{I("chevron-right")}<span>{crumb}</span></div>
 <h1>{title}</h1><p>{desc}</p>
-<div class="acts"><a class="btn btn-white" href="{wa('Hi Fateh Cab, I want to book: ' + crumb)}" target="_blank" rel="noopener">{I("message-circle")} Book on WhatsApp</a><a class="btn btn-line-w" href="tel:+{PHONE}">{I("phone")} Call {DISPLAY}</a></div>
+<div class="acts"><a class="btn btn-white" href="{wa('Hi Fateh Cab, I want to book: ' + crumb)}" target="_blank" rel="noopener">{WA_SVG} Book on WhatsApp</a><a class="btn btn-line-w" href="tel:+{PHONE}">{I("phone")} Call {DISPLAY}</a></div>
 </div></section>"""
 
 
 def cta(title="Ready to book your ride?", text="Send us your pickup, drop and time on WhatsApp. We reply with a confirmed fare and driver details."):
     return f"""<section class="cta-sec"><div class="container"><div class="cta-box">
 <div><h2>{title}</h2><p>{text}</p></div>
-<div class="acts"><a class="btn btn-wa" href="{wa()}" target="_blank" rel="noopener">{I("message-circle")} Chat on WhatsApp</a>
+<div class="acts"><a class="btn btn-wa" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} Chat on WhatsApp</a>
 <a class="btn btn-line-w" href="tel:+{PHONE}">{I("phone-call")} Call {DISPLAY}</a></div>
 </div></div></section>"""
 
@@ -131,7 +134,7 @@ def faq(items, title="Questions people ask us", sub="Can't find your answer? Mes
     d = "".join(f"<details><summary>{q}{I('chevron-down')}</summary><p>{a}</p></details>" for q, a in items)
     return f"""<section id="faq"><div class="container faq-grid">
 <div><span class="tag">{I("circle-help")} FAQ</span><h2>{title}</h2><p class="lead" style="margin:14px 0 24px">{sub}</p>
-<a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I have a question.')}" target="_blank" rel="noopener">{I("message-circle")} Ask on WhatsApp</a></div>
+<a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I have a question.')}" target="_blank" rel="noopener">{WA_SVG} Ask on WhatsApp</a></div>
 <div>{d}</div></div></section>"""
 
 
@@ -160,7 +163,7 @@ home = f"""
     <h1>Mumbai's cab service you can <em>count on</em>, day or night.</h1>
     <p class="lead">Airport pickups, city sightseeing, car rental with driver and outstation trips. Clean cars, trained drivers and fares you know before you ride.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="{wa()}" target="_blank" rel="noopener">{I("message-circle")} Book on WhatsApp</a>
+      <a class="btn btn-primary" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} Book on WhatsApp</a>
       <a class="btn btn-ghost" href="tel:+{PHONE}">{I("phone")} {DISPLAY}</a>
     </div>
     <div class="mini">
@@ -190,7 +193,7 @@ home = f"""
     <div class="fld"><label for="b-date">Date</label><input id="b-date" type="date" name="date" required></div>
     <div class="fld"><label for="b-time">Time</label><input id="b-time" type="time" name="time" required></div>
     <div class="fld"><label for="b-car">Vehicle</label><select id="b-car" name="car"><option>Hatchback</option><option selected>Sedan</option><option>Ertiga / SUV</option><option>Innova Crysta</option><option>Tempo Traveller</option></select></div>
-    <button class="btn btn-primary" type="submit">{I("message-circle")} Get fare</button>
+    <button class="btn btn-primary" type="submit">{WA_SVG} Get fare</button>
   </form>
 </div>
 </div>
@@ -265,7 +268,7 @@ home = f"""
 <section class="steps"><div class="container">
   <div class="sec-head center"><span class="tag">{I("list-checks")} How it works</span><h2>Booked in four easy steps</h2></div>
   <div class="step-row">
-    <div class="step"><div class="n">{I("message-circle")}</div><h4>Message us</h4><p>Share pickup, drop, date and time on WhatsApp or call.</p></div>
+    <div class="step"><div class="n">{WA_SVG}</div><h4>Message us</h4><p>Share pickup, drop, date and time on WhatsApp or call.</p></div>
     <div class="step"><div class="n">{I("indian-rupee")}</div><h4>Get your fare</h4><p>We quote a clear fare with what is included.</p></div>
     <div class="step"><div class="n">{I("file-check")}</div><h4>Confirm</h4><p>You get car, driver name and number before the trip.</p></div>
     <div class="step"><div class="n">{I("car")}</div><h4>Ride</h4><p>Your driver arrives on time. Sit back and relax.</p></div>
@@ -369,7 +372,7 @@ b += f"""<section><div class="container">
 
 <section><div class="container split">
 <div><span class="tag">{I("route")} Sample itinerary</span><h2>A full day in the city</h2><p class="lead" style="margin:16px 0 28px">This is a typical Mumbai Darshan flow. Every tour can be reordered to suit you.</p>
-<a class="btn btn-primary" href="{wa('Hi Fateh Cab, please share a Mumbai sightseeing plan.')}" target="_blank" rel="noopener">{I("message-circle")} Customise my tour</a></div>
+<a class="btn btn-primary" href="{wa('Hi Fateh Cab, please share a Mumbai sightseeing plan.')}" target="_blank" rel="noopener">{WA_SVG} Customise my tour</a></div>
 <div class="tl">
 <div class="ev"><b>9:00 am</b><h4>Pickup &amp; Gateway of India</h4><p>Start early to beat crowds and traffic.</p></div>
 <div class="ev"><b>11:00 am</b><h4>CSMT &amp; Marine Drive</h4><p>Photo stops and a sea breeze walk.</p></div>
@@ -512,7 +515,7 @@ b += f"""<section><div class="container contact-grid">
 <div>
 <h2 style="margin-bottom:24px">Talk to us</h2>
 <div style="display:grid;gap:16px">
-<div class="info-card">{I("message-circle")}<div><h4>WhatsApp</h4><p>Fastest way to get a fare.</p><a href="{wa()}" target="_blank" rel="noopener">Chat now</a></div></div>
+<div class="info-card">{WA_SVG}<div><h4>WhatsApp</h4><p>Fastest way to get a fare.</p><a href="{wa()}" target="_blank" rel="noopener">Chat now</a></div></div>
 <div class="info-card">{I("phone")}<div><h4>Phone</h4><p>Call anytime, 24/7.</p><a href="tel:+{PHONE}">{DISPLAY}</a></div></div>
 <div class="info-card">{I("mail")}<div><h4>Email</h4><p>For quotes and corporate accounts.</p><a href="mailto:{EMAIL}">{EMAIL}</a></div></div>
 <div class="info-card">{I("map-pin")}<div><h4>Service area</h4><p>Mumbai, Navi Mumbai, Thane and outstation.</p></div></div>
@@ -526,7 +529,7 @@ b += f"""<section><div class="container contact-grid">
 <div class="fld"><label for="c-d">Date</label><input id="c-d" name="Date" type="date"></div>
 <div class="fld"><label for="c-t">Time</label><input id="c-t" name="Time" type="time"></div>
 <div class="fld full"><label for="c-m">Pickup, drop and notes</label><textarea id="c-m" name="Details" rows="4"></textarea></div>
-</div><button class="btn btn-wa" type="submit" style="width:100%">{I("message-circle")} Send on WhatsApp</button></form></div>
+</div><button class="btn btn-wa" type="submit" style="width:100%">{WA_SVG} Send on WhatsApp</button></form></div>
 </div></section>
 <section class="band"><div class="container">{ph("Map: add Google Maps embed here", "map-pin", "", "min-height:340px")}</div></section>"""
 write("contact.html", "Contact Fateh Cab | Book a Cab in Mumbai", "Contact Fateh Cab by WhatsApp, phone or email to book airport transfers, sightseeing, car rental and outstation cabs in Mumbai.", b)
