@@ -4,8 +4,8 @@ Edit PHONE / DISPLAY below to change contact numbers everywhere
 (also update WA in assets/js/main.js)."""
 import urllib.parse
 
-PHONE = "919999999999"
-DISPLAY = "+91 99999 99999"
+PHONE = "919867588748"
+DISPLAY = "+91 98675 88748"
 EMAIL = "info@fatehcab.in"
 SITE = "Fateh Cab"
 

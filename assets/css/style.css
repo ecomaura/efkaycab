@@ -151,6 +151,8 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);ba
 .sight h2{color:#fff}.sight p{color:#a9bde6}
 .sight .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px;position:relative}
 .stops{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.stops.c5{grid-template-columns:repeat(5,1fr)}
+.stops.c3{grid-template-columns:repeat(3,1fr)}
 .stop{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;transition:.2s}
 .stop:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
 .stop .ph{border-radius:0;min-height:170px}
@@ -313,7 +315,7 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
 .form-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow)}
 .form-card .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
 .form-card .full{grid-column:1/-1}
-.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
 .stat{padding:26px;border-radius:22px;background:#fff;border:1px solid var(--line);text-align:center}
 .stat [data-lucide]{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--sky);color:var(--blue);margin:0 auto 12px}
 .stat h4{font-size:1.1rem}
@@ -325,7 +327,7 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
 @media(max-width:1060px){
   .book form{grid-template-columns:1fr 1fr 1fr}
   .book form .btn{grid-column:1/-1}
-  .stops,.cars{grid-template-columns:repeat(2,1fr)}
+  .stops,.stops.c5,.stops.c3,.cars{grid-template-columns:repeat(2,1fr)}
   .route{grid-template-columns:60px 1fr 1fr auto}
   .route .m.t{display:none}
   .rev-grid{grid-template-columns:1fr 1fr}.rev.big{grid-column:1/-1}
@@ -356,7 +358,7 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
 @media(max-width:620px){
   body{font-size:16px}
   .book form,.why-list,.g2,.g3,.form-card .fgrid{grid-template-columns:1fr}
-  .stops,.cars,.rev-grid{grid-template-columns:1fr}
+  .stops,.stops.c5,.stops.c3,.cars,.rev-grid{grid-template-columns:1fr}
   .route{grid-template-columns:54px 1fr;gap:12px}
   .route .m,.route .btn{grid-column:2}
   .wa-float span{display:none}

@@ -1,5 +1,5 @@
 (function () {
-  var WA = "919999999999"; // TODO: replace with the real WhatsApp number (country code + number, no + or spaces)
+  var WA = "919867588748"; // TODO: replace with the real WhatsApp number (country code + number, no + or spaces)
 
   function wa(text) {
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
