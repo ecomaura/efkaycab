@@ -105,15 +105,18 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);ba
 /* booking card */
 .book-wrap{margin-top:-92px;position:relative;z-index:5}
 .book{background:#fff;border-radius:26px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
-.tabs{display:flex;background:var(--sky-2);border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 14px;border:0;background:transparent;font:600 .98rem var(--f-body);color:var(--ink-2);cursor:pointer;border-bottom:3px solid transparent;transition:.15s}
-.tabs button:hover{color:var(--blue)}
-.tabs button.on{background:#fff;color:var(--blue);border-bottom-color:var(--blue)}
-.book form{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:14px;padding:26px;align-items:end}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px 16px 0}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--sky-2);font:600 .98rem var(--f-body);color:var(--ink-2);cursor:pointer;transition:.15s;min-width:0}
+.tabs button:hover{border-color:var(--blue-b);color:var(--blue)}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 22px -12px rgba(20,87,229,.8)}
+.tabs button [data-lucide]{width:20px;height:20px}
+.book form{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 26px 26px;align-items:end}
+.book form .btn{grid-column:1/-1}
 .fld label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2);margin-bottom:6px}
 .fld input,.fld select,.fld textarea{width:100%;font:500 1rem var(--f-body);color:var(--ink);padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:.15s}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,128,255,.15)}
 .fld.hide{display:none}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 
 /* trust */
 .trust{padding:0 0 20px}
@@ -195,7 +198,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);ba
 
 /* routes */
 .route-list{border-top:1px solid var(--line)}
-.route{display:grid;grid-template-columns:70px 1.2fr 1fr 1fr auto;gap:20px;align-items:center;padding:22px 10px;border-bottom:1px solid var(--line);transition:.15s}
+.route{display:grid;grid-template-columns:70px 1.4fr 1fr auto;gap:20px;align-items:center;padding:22px 10px;border-bottom:1px solid var(--line);transition:.15s}
 .route:hover{background:var(--sky-2)}
 .route .ic-b{width:54px;height:54px;border-radius:16px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
 .route h4{font-size:1.2rem}
@@ -325,8 +328,8 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
 
 /* responsive */
 @media(max-width:1060px){
-  .book form{grid-template-columns:1fr 1fr 1fr}
-  .book form .btn{grid-column:1/-1}
+  .book form{grid-template-columns:1fr 1fr}
+  .g4{grid-template-columns:1fr 1fr}
   .stops,.stops.c5,.stops.c3,.cars{grid-template-columns:repeat(2,1fr)}
   .route{grid-template-columns:60px 1fr 1fr auto}
   .route .m.t{display:none}
@@ -339,6 +342,8 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
   .menu.open{display:flex}
   .menu a.l{padding:14px}
   .burger{display:grid}
+  .tabs{grid-template-columns:1fr 1fr}
+  .tabs button:last-child{grid-column:1/-1}
   .nav-cta .btn{display:none}
   .hero{padding:44px 0 130px}
   .hero .grid,.split,.why .grid,.faq-grid,.cta-box,.contact-grid{grid-template-columns:1fr}
@@ -357,7 +362,10 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
 }
 @media(max-width:620px){
   body{font-size:16px}
-  .book form,.why-list,.g2,.g3,.form-card .fgrid{grid-template-columns:1fr}
+  .why-list,.g2,.g3,.g4,.form-card .fgrid{grid-template-columns:1fr}
+  .book form{grid-template-columns:1fr 1fr;padding:18px}
+  .book form .fld:nth-child(-n+4){grid-column:1/-1}
+  .tabs button{padding:13px 8px;font-size:.9rem;gap:8px}
   .stops,.stops.c5,.stops.c3,.cars,.rev-grid{grid-template-columns:1fr}
   .route{grid-template-columns:54px 1fr;gap:12px}
   .route .m,.route .btn{grid-column:2}
