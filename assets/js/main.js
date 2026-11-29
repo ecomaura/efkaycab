@@ -123,6 +123,87 @@
     });
   });
 
+
+  // pickup location suggestions (AJAX, Photon/OpenStreetMap, biased to Mumbai)
+  var LOCAL = [
+    { t: "Mumbai Airport T2 (International)", s: "Chhatrapati Shivaji Maharaj International Airport" },
+    { t: "Mumbai Airport T1 (Domestic)", s: "Santacruz East, Mumbai" },
+    { t: "Navi Mumbai International Airport", s: "Ulwe, Navi Mumbai" },
+    { t: "Chhatrapati Shivaji Maharaj Terminus (CSMT)", s: "Fort, Mumbai" },
+    { t: "Mumbai Central Railway Station", s: "Mumbai" },
+    { t: "Lokmanya Tilak Terminus (LTT)", s: "Kurla, Mumbai" }
+  ];
+  document.querySelectorAll("input[data-suggest]").forEach(function (inp) {
+    var box = document.createElement("ul");
+    box.className = "sug";
+    box.hidden = true;
+    box.setAttribute("role", "listbox");
+    inp.parentNode.appendChild(box);
+    var timer, ctrl, idx = -1;
+
+    function hide() { box.hidden = true; idx = -1; }
+    function render(items) {
+      box.innerHTML = "";
+      items.forEach(function (it) {
+        var li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.appendChild(document.createTextNode(it.t));
+        if (it.s) { var sm = document.createElement("small"); sm.textContent = it.s; li.appendChild(sm); }
+        li.addEventListener("mousedown", function (e) {
+          e.preventDefault();
+          inp.value = it.s && it.t.indexOf(",") < 0 && it.v !== false ? it.t + ", " + it.s : it.t;
+          hide();
+        });
+        box.appendChild(li);
+      });
+      box.hidden = !items.length;
+      idx = -1;
+    }
+    function fetchSug(q) {
+      var local = LOCAL.filter(function (l) { return (l.t + " " + l.s).toLowerCase().indexOf(q.toLowerCase()) > -1; });
+      if (ctrl) ctrl.abort();
+      ctrl = window.AbortController ? new AbortController() : null;
+      var url = "https://photon.komoot.io/api/?limit=6&lang=en&lat=19.076&lon=72.8777&bbox=72.7,18.85,73.3,19.6&q=" + encodeURIComponent(q);
+      render(local);
+      fetch(url, ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) { return r.json(); })
+        .then(function (g) {
+          var seen = {}, out = local.slice();
+          (g.features || []).forEach(function (f) {
+            var p = f.properties || {};
+            var title = p.name || p.street || "";
+            if (!title) return;
+            var sub = [p.street && p.name ? p.street : "", p.suburb || p.district, p.city || p.county, p.state].filter(Boolean).join(", ");
+            var key = title + sub;
+            if (seen[key]) return;
+            seen[key] = 1;
+            out.push({ t: title, s: sub });
+          });
+          render(out.slice(0, 8));
+        })
+        .catch(function () { /* offline or aborted: keep local suggestions */ });
+    }
+    inp.addEventListener("input", function () {
+      clearTimeout(timer);
+      var q = inp.value.trim();
+      if (q.length < 3) { hide(); return; }
+      timer = setTimeout(function () { fetchSug(q); }, 300);
+    });
+    inp.addEventListener("keydown", function (e) {
+      var li = box.querySelectorAll("li");
+      if (box.hidden || !li.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        idx = (idx + (e.key === "ArrowDown" ? 1 : -1) + li.length) % li.length;
+        li.forEach(function (x, i) { x.classList.toggle("on", i === idx); });
+      } else if (e.key === "Enter" && idx > -1) {
+        e.preventDefault();
+        li[idx].dispatchEvent(new MouseEvent("mousedown"));
+      } else if (e.key === "Escape") { hide(); }
+    });
+    inp.addEventListener("blur", function () { setTimeout(hide, 150); });
+  });
+
   // prevent past dates
   var today = new Date();
   var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
