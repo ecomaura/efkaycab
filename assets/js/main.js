@@ -204,6 +204,33 @@
     inp.addEventListener("blur", function () { setTimeout(hide, 150); });
   });
 
+
+  // passengers: tap to pick 1-17, or type
+  document.querySelectorAll("input[data-pax]").forEach(function (inp) {
+    var box = document.createElement("ul");
+    box.className = "sug pax";
+    box.hidden = true;
+    inp.parentNode.appendChild(box);
+    for (var n = 1; n <= 17; n++) {
+      (function (n) {
+        var li = document.createElement("li");
+        li.textContent = n + (n === 1 ? " passenger" : " passengers");
+        li.addEventListener("mousedown", function (e) {
+          e.preventDefault();
+          inp.value = n;
+          box.hidden = true;
+        });
+        box.appendChild(li);
+      })(n);
+    }
+    function show() { box.hidden = false; }
+    inp.addEventListener("focus", show);
+    inp.addEventListener("click", show);
+    inp.addEventListener("input", function () { box.hidden = true; });
+    inp.addEventListener("blur", function () { setTimeout(function () { box.hidden = true; }, 150); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Escape") box.hidden = true; });
+  });
+
   // prevent past dates
   var today = new Date();
   var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
