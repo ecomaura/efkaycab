@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Generates the Fateh Cab static site. Run: python3 build.py
+"""Generates the Efkay Cab static site. Run: python3 build.py
 Edit PHONE / DISPLAY below to change contact numbers everywhere
 (also update WA in assets/js/main.js)."""
 import urllib.parse
 
 PHONE = "919867588748"
 DISPLAY = "+91 98675 88748"
-EMAIL = "info@fatehcab.in"
-SITE = "Fateh Cab"
+EMAIL = "Efkaycab@gmail.com"
+SITE = "Efkay Cab"
 
 
-def wa(msg="Hi Fateh Cab, I would like to book a cab."):
+def wa(msg="Hi Efkay Cab, I would like to book a cab."):
     return f"https://wa.me/{PHONE}?text=" + urllib.parse.quote(msg)
 
 
@@ -39,7 +39,7 @@ LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 
 def logo(foot=False):
-    return f'<a href="index.html" class="logo" aria-label="{SITE} home"><span class="lm">{LOGO_SVG}</span><span>Fateh Cab<small>Mumbai car &amp; taxi service</small></span></a>'
+    return f'<a href="index.html" class="logo" aria-label="{SITE} home"><span class="lm">{LOGO_SVG}</span><span>Efkay Cab<small>Mumbai car &amp; taxi service</small></span></a>'
 
 
 def shell(file, title, desc, body, active):
@@ -97,7 +97,7 @@ def shell(file, title, desc, body, active):
       <li>{I("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
       <li>{I("map-pin")}<span>Mumbai, Maharashtra, India</span></li></ul></div>
   </div>
-  <div class="copy"><span>&copy; <span id="yr">2026</span> Fateh Cab. All rights reserved.</span><span>Fares and availability are confirmed at the time of booking.</span></div>
+  <div class="copy"><span>&copy; <span id="yr">2026</span> Efkay Cab. All rights reserved.</span><span>Fares and availability are confirmed at the time of booking.</span></div>
 </div>
 </footer>
 <a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_SVG}<span>Chat on WhatsApp</span></a>
@@ -118,7 +118,7 @@ def phero(title, desc, crumb, extra=""):
     return f"""<section class="phero"><div class="container">
 <div class="crumb"><a href="index.html">Home</a>{I("chevron-right")}<span>{crumb}</span></div>
 <h1>{title}</h1><p>{desc}</p>
-<div class="acts"><a class="btn btn-white" href="{wa('Hi Fateh Cab, I want to book: ' + crumb)}" target="_blank" rel="noopener">{WA_SVG} Book on WhatsApp</a><a class="btn btn-line-w" href="tel:+{PHONE}">{I("phone")} Call {DISPLAY}</a></div>
+<div class="acts"><a class="btn btn-white" href="{wa('Hi Efkay Cab, I want to book: ' + crumb)}" target="_blank" rel="noopener">{WA_SVG} Book on WhatsApp</a><a class="btn btn-line-w" href="tel:+{PHONE}">{I("phone")} Call {DISPLAY}</a></div>
 </div></section>"""
 
 
@@ -134,7 +134,7 @@ def faq(items, title="Questions people ask us", sub="Can't find your answer? Mes
     d = "".join(f"<details><summary>{q}{I('chevron-down')}</summary><p>{a}</p></details>" for q, a in items)
     return f"""<section id="faq"><div class="container faq-grid">
 <div><span class="tag">{I("circle-help")} FAQ</span><h2>{title}</h2><p class="lead" style="margin:14px 0 24px">{sub}</p>
-<a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I have a question.')}" target="_blank" rel="noopener">{WA_SVG} Ask on WhatsApp</a></div>
+<a class="btn btn-ghost" href="{wa('Hi Efkay Cab, I have a question.')}" target="_blank" rel="noopener">{WA_SVG} Ask on WhatsApp</a></div>
 <div>{d}</div></div></section>"""
 
 
@@ -151,7 +151,7 @@ def car_cards(n=4):
     for name, eg, ic, feats in VEHICLES[:n]:
         li = "".join(f"<li>{I(i)}{t}</li>" for i, t in feats) + f"<li>{I('snowflake')}AC</li>"
         out += f"""<article class="car">{ph(name + ' photo', ic)}<h4>{name}</h4><p class="eg">{eg}</p><ul>{li}</ul>
-<a class="btn btn-ghost btn-sm" href="{wa('Hi Fateh Cab, I want to book a ' + name)}" target="_blank" rel="noopener">Book this car</a></article>"""
+<a class="btn btn-ghost btn-sm" href="{wa('Hi Efkay Cab, I want to book a ' + name)}" target="_blank" rel="noopener">Book this car</a></article>"""
     return out
 
 
@@ -256,11 +256,11 @@ home = f"""
   <div class="sec-head"><span class="tag">{I("route")} Outstation</span><h2>Popular trips from Mumbai</h2>
   <p class="lead">Distances and times are approximate and depend on traffic. Message us for an exact fare for your date.</p></div>
   <div class="route-list">
-    <div class="route"><span class="ic-b">{I("building")}</span><div><h4>Mumbai to Pune</h4><p>Via Mumbai-Pune Expressway</p></div><div class="m">{I("gauge")}~150 km</div><div class="m t">{I("timer")}~3 to 4 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Fateh Cab, I need a cab Mumbai to Pune.')}" target="_blank" rel="noopener">Get fare</a></div>
-    <div class="route"><span class="ic-b">{I("trees")}</span><div><h4>Mumbai to Lonavala</h4><p>Hill station weekend trips</p></div><div class="m">{I("gauge")}~85 km</div><div class="m t">{I("timer")}~2 to 3 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Fateh Cab, I need a cab Mumbai to Lonavala.')}" target="_blank" rel="noopener">Get fare</a></div>
-    <div class="route"><span class="ic-b">{I("sailboat")}</span><div><h4>Mumbai to Alibaug</h4><p>Beaches and fort visits</p></div><div class="m">{I("gauge")}~95 km</div><div class="m t">{I("timer")}~2.5 to 3.5 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Fateh Cab, I need a cab Mumbai to Alibaug.')}" target="_blank" rel="noopener">Get fare</a></div>
-    <div class="route"><span class="ic-b">{I("church")}</span><div><h4>Mumbai to Nashik &amp; Shirdi</h4><p>Pilgrimage and vineyard tours</p></div><div class="m">{I("gauge")}~170 to 250 km</div><div class="m t">{I("timer")}~4 to 6 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Fateh Cab, I need a cab Mumbai to Nashik/Shirdi.')}" target="_blank" rel="noopener">Get fare</a></div>
-    <div class="route"><span class="ic-b">{I("tree-palm")}</span><div><h4>Mumbai to Goa</h4><p>Multi-day round trips</p></div><div class="m">{I("gauge")}~590 km</div><div class="m t">{I("timer")}~10 to 12 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Fateh Cab, I need a cab Mumbai to Goa.')}" target="_blank" rel="noopener">Get fare</a></div>
+    <div class="route"><span class="ic-b">{I("building")}</span><div><h4>Mumbai to Pune</h4><p>Via Mumbai-Pune Expressway</p></div><div class="m">{I("gauge")}~150 km</div><div class="m t">{I("timer")}~3 to 4 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Efkay Cab, I need a cab Mumbai to Pune.')}" target="_blank" rel="noopener">Get fare</a></div>
+    <div class="route"><span class="ic-b">{I("trees")}</span><div><h4>Mumbai to Lonavala</h4><p>Hill station weekend trips</p></div><div class="m">{I("gauge")}~85 km</div><div class="m t">{I("timer")}~2 to 3 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Efkay Cab, I need a cab Mumbai to Lonavala.')}" target="_blank" rel="noopener">Get fare</a></div>
+    <div class="route"><span class="ic-b">{I("sailboat")}</span><div><h4>Mumbai to Alibaug</h4><p>Beaches and fort visits</p></div><div class="m">{I("gauge")}~95 km</div><div class="m t">{I("timer")}~2.5 to 3.5 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Efkay Cab, I need a cab Mumbai to Alibaug.')}" target="_blank" rel="noopener">Get fare</a></div>
+    <div class="route"><span class="ic-b">{I("church")}</span><div><h4>Mumbai to Nashik &amp; Shirdi</h4><p>Pilgrimage and vineyard tours</p></div><div class="m">{I("gauge")}~170 to 250 km</div><div class="m t">{I("timer")}~4 to 6 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Efkay Cab, I need a cab Mumbai to Nashik/Shirdi.')}" target="_blank" rel="noopener">Get fare</a></div>
+    <div class="route"><span class="ic-b">{I("tree-palm")}</span><div><h4>Mumbai to Goa</h4><p>Multi-day round trips</p></div><div class="m">{I("gauge")}~590 km</div><div class="m t">{I("timer")}~10 to 12 hrs</div><a class="btn btn-ghost btn-sm" href="{wa('Hi Efkay Cab, I need a cab Mumbai to Goa.')}" target="_blank" rel="noopener">Get fare</a></div>
   </div>
   <div style="margin-top:34px"><a class="btn btn-primary" href="outstation.html">All outstation details {I("arrow-right")}</a></div>
 </div></section>
@@ -276,7 +276,7 @@ home = f"""
 </div></section>
 
 <section class="why"><div class="container grid">
-  <div><span class="tag on-dark">{I("award")} Why Fateh Cab</span><h2>Small team. Big on being on time.</h2>
+  <div><span class="tag on-dark">{I("award")} Why Efkay Cab</span><h2>Small team. Big on being on time.</h2>
   <p class="lead" style="margin:16px 0 28px">We do fewer things and do them properly: a well-kept car, a courteous driver and a fare that does not change on the day.</p>
   <a class="btn btn-white" href="about.html">About us {I("arrow-right")}</a></div>
   <div class="why-list">
@@ -305,7 +305,7 @@ home += faq([
     ("Which cars can I choose?", "Hatchback, sedan, Ertiga, Innova Crysta and Tempo Traveller. All are air-conditioned and driven by professional chauffeurs."),
     ("Can I cancel or change my booking?", "Yes. Please tell us as early as you can. Our cancellation terms are shared along with your booking confirmation."),
 ]) + cta()
-write("index.html", "Fateh Cab | Mumbai Cab Service: Airport Transfer, Sightseeing, Car Rental, Outstation",
+write("index.html", "Efkay Cab | Mumbai Cab Service: Airport Transfer, Sightseeing, Car Rental, Outstation",
       "Book reliable cabs in Mumbai. Airport pickup and drop, Mumbai sightseeing, car rental with driver and outstation taxis at clear fares.", home)
 
 # ---------------------------------------------------------------- CAR RENTAL
@@ -314,11 +314,11 @@ b += f"""<section><div class="container">
 <div class="sec-head center"><span class="tag">{I("timer")} Packages</span><h2>Choose how long you need the car</h2><p class="lead" style="margin-inline:auto">Typical packages are below. Fare depends on the car you pick, so message us for an exact quote.</p></div>
 <div class="g3">
 <div class="pk"><div class="ib">{I("timer")}</div><h3>4 hours</h3><p>Short errands and meetings</p><div class="big">40 km</div><p>included distance</p>
-<ul><li>{I("check")}Professional driver</li><li>{I("check")}Fuel included</li><li>{I("check")}Extra hours on request</li></ul><a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I want the 4 hour / 40 km car rental package.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}Professional driver</li><li>{I("check")}Fuel included</li><li>{I("check")}Extra hours on request</li></ul><a class="btn btn-ghost" href="{wa('Hi Efkay Cab, I want the 4 hour / 40 km car rental package.')}" target="_blank" rel="noopener">Get fare</a></div>
 <div class="pk hot"><span class="badge">Most booked</span><div class="ib">{I("sun")}</div><h3>8 hours</h3><p>A full working day</p><div class="big">80 km</div><p>included distance</p>
-<ul><li>{I("check")}Professional driver</li><li>{I("check")}Fuel included</li><li>{I("check")}Ideal for meetings and shopping</li></ul><a class="btn btn-primary" href="{wa('Hi Fateh Cab, I want the 8 hour / 80 km car rental package.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}Professional driver</li><li>{I("check")}Fuel included</li><li>{I("check")}Ideal for meetings and shopping</li></ul><a class="btn btn-primary" href="{wa('Hi Efkay Cab, I want the 8 hour / 80 km car rental package.')}" target="_blank" rel="noopener">Get fare</a></div>
 <div class="pk"><div class="ib">{I("calendar-days")}</div><h3>12 hours</h3><p>Weddings and long days</p><div class="big">120 km</div><p>included distance</p>
-<ul><li>{I("check")}Professional driver</li><li>{I("check")}Fuel included</li><li>{I("check")}Multi-day rates available</li></ul><a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I want the 12 hour / 120 km car rental package.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}Professional driver</li><li>{I("check")}Fuel included</li><li>{I("check")}Multi-day rates available</li></ul><a class="btn btn-ghost" href="{wa('Hi Efkay Cab, I want the 12 hour / 120 km car rental package.')}" target="_blank" rel="noopener">Get fare</a></div>
 </div>
 <p class="note">{I("info")} Extra hours and kilometres are charged beyond the package. Toll, parking and interstate tax are extra and shown in your quote.</p>
 </div></section>
@@ -340,7 +340,7 @@ b += faq([
     ("Can I keep the car for multiple days?", "Yes. We offer day-wise packages for visitors who want a car and driver through their stay."),
     ("Do I need to pay a deposit?", "A small advance may be asked for confirmation. We share this with your quote."),
 ]) + cta()
-write("car-rental.html", "Car Rental with Driver in Mumbai | Fateh Cab", "Hire a car with driver in Mumbai by the hour or day. 4, 8 and 12 hour packages with fuel included.", b)
+write("car-rental.html", "Car Rental with Driver in Mumbai | Efkay Cab", "Hire a car with driver in Mumbai by the hour or day. 4, 8 and 12 hour packages with fuel included.", b)
 
 # ---------------------------------------------------------------- SIGHTSEEING
 places = [
@@ -359,11 +359,11 @@ b += f"""<section><div class="container">
 <div class="sec-head center"><span class="tag">{I("map")} Tour packages</span><h2>Pick a tour, or build your own</h2></div>
 <div class="g3">
 <div class="pk"><div class="ib">{I("landmark")}</div><h3>South Mumbai heritage</h3><p>Half-day, about 4 to 5 hours</p>
-<ul><li>{I("check")}Gateway of India</li><li>{I("check")}CSMT &amp; Fort area</li><li>{I("check")}Marine Drive</li><li>{I("check")}Haji Ali Dargah</li></ul><a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I want the South Mumbai heritage tour.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}Gateway of India</li><li>{I("check")}CSMT &amp; Fort area</li><li>{I("check")}Marine Drive</li><li>{I("check")}Haji Ali Dargah</li></ul><a class="btn btn-ghost" href="{wa('Hi Efkay Cab, I want the South Mumbai heritage tour.')}" target="_blank" rel="noopener">Get fare</a></div>
 <div class="pk hot"><span class="badge">Popular</span><div class="ib">{I("sun")}</div><h3>Mumbai Darshan</h3><p>Full day, about 8 hours</p>
-<ul><li>{I("check")}All South Mumbai highlights</li><li>{I("check")}Siddhivinayak Temple</li><li>{I("check")}Bandra-Worli Sea Link</li><li>{I("check")}Juhu Beach at sunset</li></ul><a class="btn btn-primary" href="{wa('Hi Fateh Cab, I want the full-day Mumbai Darshan tour.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}All South Mumbai highlights</li><li>{I("check")}Siddhivinayak Temple</li><li>{I("check")}Bandra-Worli Sea Link</li><li>{I("check")}Juhu Beach at sunset</li></ul><a class="btn btn-primary" href="{wa('Hi Efkay Cab, I want the full-day Mumbai Darshan tour.')}" target="_blank" rel="noopener">Get fare</a></div>
 <div class="pk"><div class="ib">{I("moon-star")}</div><h3>Evening city lights</h3><p>About 3 to 4 hours</p>
-<ul><li>{I("check")}Marine Drive at sunset</li><li>{I("check")}Chowpatty street food</li><li>{I("check")}Sea Link night drive</li><li>{I("check")}Bandra Bandstand</li></ul><a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I want the evening Mumbai tour.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}Marine Drive at sunset</li><li>{I("check")}Chowpatty street food</li><li>{I("check")}Sea Link night drive</li><li>{I("check")}Bandra Bandstand</li></ul><a class="btn btn-ghost" href="{wa('Hi Efkay Cab, I want the evening Mumbai tour.')}" target="_blank" rel="noopener">Get fare</a></div>
 </div></div></section>
 
 <section class="sight"><div class="container">
@@ -372,7 +372,7 @@ b += f"""<section><div class="container">
 
 <section><div class="container split">
 <div><span class="tag">{I("route")} Sample itinerary</span><h2>A full day in the city</h2><p class="lead" style="margin:16px 0 28px">This is a typical Mumbai Darshan flow. Every tour can be reordered to suit you.</p>
-<a class="btn btn-primary" href="{wa('Hi Fateh Cab, please share a Mumbai sightseeing plan.')}" target="_blank" rel="noopener">{WA_SVG} Customise my tour</a></div>
+<a class="btn btn-primary" href="{wa('Hi Efkay Cab, please share a Mumbai sightseeing plan.')}" target="_blank" rel="noopener">{WA_SVG} Customise my tour</a></div>
 <div class="tl">
 <div class="ev"><b>9:00 am</b><h4>Pickup &amp; Gateway of India</h4><p>Start early to beat crowds and traffic.</p></div>
 <div class="ev"><b>11:00 am</b><h4>CSMT &amp; Marine Drive</h4><p>Photo stops and a sea breeze walk.</p></div>
@@ -387,7 +387,7 @@ b += faq([
     ("Can we change the itinerary?", "Yes. Tell us the places you want and we plan the best order based on traffic and timings."),
     ("What is the best time to start?", "Around 8:30 to 9:00 am works best for a full-day tour."),
 ]) + cta("Plan your Mumbai tour", "Tell us the places you want to see and your group size. We will share a plan and fare on WhatsApp.")
-write("mumbai-sightseeing.html", "Mumbai Sightseeing Tour by Private Cab | Fateh Cab", "Private car sightseeing in Mumbai: Gateway of India, Marine Drive, Haji Ali, Siddhivinayak and more.", b)
+write("mumbai-sightseeing.html", "Mumbai Sightseeing Tour by Private Cab | Efkay Cab", "Private car sightseeing in Mumbai: Gateway of India, Marine Drive, Haji Ali, Siddhivinayak and more.", b)
 
 # ---------------------------------------------------------------- AIRPORT
 b = phero("Mumbai airport pickup &amp; drop", "On-time, fixed-fare transfers to and from Chhatrapati Shivaji Maharaj International Airport, day or night.", "Airport Transfer")
@@ -428,7 +428,7 @@ b += faq([
     ("Where will I meet the driver?", "At the arrivals exit, with your name on a board. We also share the driver's phone number."),
     ("Are airport parking and toll charges included?", "Airport entry or parking fees and tolls, where applicable, are mentioned clearly in your fare."),
 ]) + cta("Book your airport transfer", "Send flight number, date and drop address. We confirm your driver in minutes.")
-write("airport-transfer.html", "Mumbai Airport Pickup & Drop Taxi | Fateh Cab", "Fixed-fare airport pickup and drop in Mumbai. Meet and greet, flight tracking, 24/7 service for T1 and T2.", b)
+write("airport-transfer.html", "Mumbai Airport Pickup & Drop Taxi | Efkay Cab", "Fixed-fare airport pickup and drop in Mumbai. Meet and greet, flight tracking, 24/7 service for T1 and T2.", b)
 
 # ---------------------------------------------------------------- OUTSTATION
 routes = [
@@ -441,7 +441,7 @@ routes = [
     ("Goa", "tree-palm", "~590 km", "10 to 12 hrs", "Multi-day holiday"),
     ("Gujarat (Surat, Vadodara)", "map", "On request", "Varies", "Business and family trips"),
 ]
-rc = "".join(f'<div class="info-card">{I(i)}<div><h4>Mumbai to {n}</h4><p>{d}</p><p style="margin-top:6px;font-weight:600;color:var(--ink)">{km} &middot; {t}</p><a href="{wa("Hi Fateh Cab, I need an outstation cab Mumbai to " + n)}" target="_blank" rel="noopener">Get fare</a></div></div>' for n, i, km, t, d in routes)
+rc = "".join(f'<div class="info-card">{I(i)}<div><h4>Mumbai to {n}</h4><p>{d}</p><p style="margin-top:6px;font-weight:600;color:var(--ink)">{km} &middot; {t}</p><a href="{wa("Hi Efkay Cab, I need an outstation cab Mumbai to " + n)}" target="_blank" rel="noopener">Get fare</a></div></div>' for n, i, km, t, d in routes)
 b = phero("Outstation cabs from Mumbai", "Comfortable one-way and round-trip cabs for weekend breaks, pilgrimages, weddings and business travel.", "Outstation")
 b += f"""<section><div class="container">
 <div class="sec-head"><span class="tag">{I("map")} Popular routes</span><h2>Where do you want to go?</h2><p class="lead">Distance and time are approximate and change with traffic and weather. We quote the exact fare for your date.</p></div>
@@ -451,9 +451,9 @@ b += f"""<section><div class="container">
 <div class="sec-head center"><span class="tag">{I("repeat")} Trip types</span><h2>One way or round trip</h2></div>
 <div class="g2">
 <div class="pk"><div class="ib">{I("arrow-right")}</div><h3>One-way drop</h3><p>Pay only for your journey to the destination.</p>
-<ul><li>{I("check")}Ideal for relocations and flights</li><li>{I("check")}Fixed fare, no return charge on selected routes</li><li>{I("check")}Pick any city or address</li></ul><a class="btn btn-ghost" href="{wa('Hi Fateh Cab, I need a one-way outstation cab.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}Ideal for relocations and flights</li><li>{I("check")}Fixed fare, no return charge on selected routes</li><li>{I("check")}Pick any city or address</li></ul><a class="btn btn-ghost" href="{wa('Hi Efkay Cab, I need a one-way outstation cab.')}" target="_blank" rel="noopener">Get fare</a></div>
 <div class="pk hot"><div class="ib">{I("repeat")}</div><h3>Round trip</h3><p>Keep the same car and driver for your whole trip.</p>
-<ul><li>{I("check")}Day-wise kilometre packages</li><li>{I("check")}Driver stays with you at the destination</li><li>{I("check")}Flexible local sightseeing</li></ul><a class="btn btn-primary" href="{wa('Hi Fateh Cab, I need a round-trip outstation cab.')}" target="_blank" rel="noopener">Get fare</a></div>
+<ul><li>{I("check")}Day-wise kilometre packages</li><li>{I("check")}Driver stays with you at the destination</li><li>{I("check")}Flexible local sightseeing</li></ul><a class="btn btn-primary" href="{wa('Hi Efkay Cab, I need a round-trip outstation cab.')}" target="_blank" rel="noopener">Get fare</a></div>
 </div></div></section>
 
 <section><div class="container split rev">
@@ -474,10 +474,10 @@ b += faq([
     ("Can we stop at multiple places?", "Yes. Share your stops and we add them to the plan."),
     ("Are tolls included?", "Tolls and parking are charged as per actuals unless stated otherwise in your quote."),
 ]) + cta("Plan your outstation trip", "Share your destination and dates. We reply with the best car and fare.")
-write("outstation.html", "Outstation Cabs from Mumbai: Pune, Lonavala, Nashik, Goa | Fateh Cab", "One-way and round-trip outstation taxi from Mumbai to Pune, Lonavala, Alibaug, Nashik, Shirdi, Goa and more.", b)
+write("outstation.html", "Outstation Cabs from Mumbai: Pune, Lonavala, Nashik, Goa | Efkay Cab", "One-way and round-trip outstation taxi from Mumbai to Pune, Lonavala, Alibaug, Nashik, Shirdi, Goa and more.", b)
 
 # ---------------------------------------------------------------- FLEET
-tt = f"""<article class="car">{ph("Tempo Traveller photo", "bus")}<h4>Tempo Traveller</h4><p class="eg">12 to 17 seater</p><ul><li>{I("users")}12 to 17 seats</li><li>{I("luggage")}Large luggage space</li><li>{I("snowflake")}AC</li></ul><a class="btn btn-ghost btn-sm" href="{wa('Hi Fateh Cab, I want to book a Tempo Traveller')}" target="_blank" rel="noopener">Book this vehicle</a></article>"""
+tt = f"""<article class="car">{ph("Tempo Traveller photo", "bus")}<h4>Tempo Traveller</h4><p class="eg">12 to 17 seater</p><ul><li>{I("users")}12 to 17 seats</li><li>{I("luggage")}Large luggage space</li><li>{I("snowflake")}AC</li></ul><a class="btn btn-ghost btn-sm" href="{wa('Hi Efkay Cab, I want to book a Tempo Traveller')}" target="_blank" rel="noopener">Book this vehicle</a></article>"""
 b = phero("Our fleet", "Clean, air-conditioned cars for every trip and group size, all driven by professional chauffeurs.", "Fleet")
 b += f"""<section><div class="container"><div class="cars">{car_cards()}{tt}</div>
 <p class="note">{I("info")} Models shown are examples. You get the listed car or a similar one in the same class.</p></div></section>
@@ -489,12 +489,12 @@ b += f"""<section><div class="container"><div class="cars">{car_cards()}{tt}</di
 <div class="stat">{I("file-check")}<h4>Valid papers</h4><p>Permits, insurance and registration kept current.</p></div>
 <div class="stat">{I("map-pinned")}<h4>Trip details shared</h4><p>Driver and car number sent before pickup.</p></div>
 </div></div></section>""" + cta("Not sure which car to pick?", "Tell us your group size and luggage. We will suggest the best fit.")
-write("fleet.html", "Our Fleet: Sedan, SUV, Innova, Tempo Traveller | Fateh Cab", "Choose from hatchback, sedan, Ertiga, Innova Crysta and Tempo Traveller for your Mumbai trip.", b)
+write("fleet.html", "Our Fleet: Sedan, SUV, Innova, Tempo Traveller | Efkay Cab", "Choose from hatchback, sedan, Ertiga, Innova Crysta and Tempo Traveller for your Mumbai trip.", b)
 
 # ---------------------------------------------------------------- ABOUT
-b = phero("About Fateh Cab", "A Mumbai cab service built on punctual pickups, honest fares and drivers who treat every rider like a guest.", "About")
+b = phero("About Efkay Cab", "A Mumbai cab service built on punctual pickups, honest fares and drivers who treat every rider like a guest.", "About")
 b += f"""<section><div class="container split">
-{ph("Fateh Cab team or office", "users", "", "min-height:460px")}
+{ph("Efkay Cab team or office", "users", "", "min-height:460px")}
 <div><span class="tag">{I("heart-handshake")} Our story</span><h2>Local to Mumbai. Serious about service.</h2>
 <p class="lead" style="margin:16px 0">We started with a simple idea: getting a cab in Mumbai should not mean negotiating fares or waiting without information.</p>
 <p>Today we handle airport transfers, city tours, car rentals and long-distance trips with the same promise: a clean car, a courteous driver and a fare agreed in advance.</p></div>
@@ -507,7 +507,7 @@ b += f"""<section><div class="container split">
 <div>{I("shield-check")}<h4>Safety</h4><p>Verified drivers and checked cars.</p></div>
 <div>{I("smile")}<h4>Courtesy</h4><p>Respectful, helpful service.</p></div>
 </div></div></section>""" + cta("Ride with us", "Message us for your next trip in Mumbai or beyond.")
-write("about.html", "About Fateh Cab | Mumbai Cab Service", "Learn about Fateh Cab, a Mumbai cab service for airport transfers, sightseeing, car rental and outstation trips.", b)
+write("about.html", "About Efkay Cab | Mumbai Cab Service", "Learn about Efkay Cab, a Mumbai cab service for airport transfers, sightseeing, car rental and outstation trips.", b)
 
 # ---------------------------------------------------------------- CONTACT
 b = phero("Contact us", "Message, call or send a request. We reply fast, day or night.", "Contact")
@@ -532,4 +532,4 @@ b += f"""<section><div class="container contact-grid">
 </div><button class="btn btn-wa" type="submit" style="width:100%">{WA_SVG} Send on WhatsApp</button></form></div>
 </div></section>
 <section class="band"><div class="container">{ph("Map: add Google Maps embed here", "map-pin", "", "min-height:340px")}</div></section>"""
-write("contact.html", "Contact Fateh Cab | Book a Cab in Mumbai", "Contact Fateh Cab by WhatsApp, phone or email to book airport transfers, sightseeing, car rental and outstation cabs in Mumbai.", b)
+write("contact.html", "Contact Efkay Cab | Book a Cab in Mumbai", "Contact Efkay Cab by WhatsApp, phone or email to book airport transfers, sightseeing, car rental and outstation cabs in Mumbai.", b)

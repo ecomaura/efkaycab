@@ -383,3 +383,18 @@ footer .ct [data-lucide]{color:#6aa3ff;margin-top:3px}
 .wa-float .wa-ic{width:30px;height:30px}
 .info-card .wa-ic{width:52px;height:52px;padding:13px;border-radius:16px;background:#e7f9ee;color:#25D366}
 footer .ct .wa-ic{color:#25D366;margin-top:3px}
+
+/* logo image */
+.logo img{height:54px;width:auto;display:block}
+footer .logo{background:#fff;padding:10px 16px;border-radius:14px;display:inline-flex;margin-bottom:20px}
+footer .logo img{height:46px}
+/* callout */
+.callout{display:flex;gap:14px;align-items:flex-start;background:var(--sky);border:1px solid #cfe0ff;border-radius:18px;padding:16px 18px;margin-top:22px}
+.callout [data-lucide]{width:42px;height:42px;padding:10px;border-radius:13px;background:#fff;color:var(--blue)}
+.callout b{display:block;color:var(--ink)}
+.callout span{font-size:.95rem;color:var(--ink-2)}
+.topbar .tb-r a:hover{color:#fff}
+.logo img{height:60px}
+footer .logo img{height:52px}
+.art-stack .float{z-index:3}
+@media(max-width:620px){.logo img{height:50px}}

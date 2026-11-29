@@ -1,6 +1,6 @@
 (function () {
   var WA = "919867588748"; // TODO: replace with the real WhatsApp number (country code + number, no + or spaces)
-  var REF_PREFIX = "FC";
+  var REF_PREFIX = "EC";
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
